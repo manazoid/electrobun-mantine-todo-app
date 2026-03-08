@@ -1,0 +1,36 @@
+{
+  "name": "ebun-monorepo",
+  "version": "1.0.0",
+  "description": "Electrobun monorepo with client and server",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:client": "bun --filter @app/client dev",
+    "dev:server": "bun --filter @app/server dev",
+    "dev": "bun --bun --elide-lines=0 --filter '*' dev",
+    "migration:run": "bun run --filter @app/server migration:run",
+    "seed": "bun run --filter @app/server seed",
+    "start": "bun scripts/startup.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/pg": "^8.18.0",
+    "@types/uuid": "^11.0.0"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@mantine/notifications": "^8.3.16",
+    "@mantine/store": "^8.3.16",
+    "@tabler/icons-react": "^3.40.0",
+    "pg": "^8.20.0",
+    "react-transition-group": "^4.4.5",
+    "reflect-metadata": "^0.2.2",
+    "ts-node": "^10.9.2",
+    "typeorm": "^0.3.28",
+    "uuid": "^13.0.0",
+    "virtua": "^0.48.6"
+  }
+}
